@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="pcaonline" content="bancada-v1">
+  <title>pcaOnline · Bancada guiada</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.mjs" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Ir para o conteúdo</a>
+  <header class="masthead">
+    <strong>pcaOnline</strong>
+    <span>Estudo demonstrativo</span>
+    <span class="badge">Dados sintéticos</span>
+  </header>
+  <nav class="tabs" aria-label="Etapas da demonstração">
+    <a href="#importar">Importar</a>
+    <a href="#preparar">Preparar</a>
+    <a href="#explorar" aria-current="step">Explorar</a>
+  </nav>
+  <div class="workspace">
+    <aside>
+      <h2>Bancada de análise</h2>
+      <dl>
+        <dt>Importação</dt><dd>Conjunto sintético fixo</dd>
+        <dt>Preparação</dt><dd>Sem pré-processamento</dd>
+        <dt>Modelo</dt><dd>PCA exata · duas PCs</dd>
+      </dl>
+    </aside>
+    <main id="conteudo" tabindex="-1">
+      <section id="importar" hidden>
+        <h1>Dados de demonstração</h1>
+        <p>A bancada usa uma matriz sintética fixa de 12 amostras e cinco variáveis.</p>
+        <a href="#preparar">Avançar para preparação</a>
+      </section>
+      <section id="preparar" hidden>
+        <h1>Preparação da PCA</h1>
+        <p>Pipeline vazio, sem classes e sem validação cruzada. A PCA centraliza as colunas pela média.</p>
+        <a href="#explorar">Explorar o resultado</a>
+      </section>
+      <section id="explorar">
+        <div class="section-head">
+          <div><h1>Estudo demonstrativo</h1><p>2 PCs · centragem interna · sem CV</p></div>
+          <button id="reload" type="button">Atualizar resultado</button>
+        </div>
+        <p id="status" role="status" aria-live="polite">Consultando a API…</p>
+        <div id="results" class="results" hidden>
+          <section aria-labelledby="variance-heading">
+            <h2 id="variance-heading">Variância explicada</h2>
+            <dl id="variance"></dl>
+          </section>
+          <section aria-labelledby="scores-heading">
+            <h2 id="scores-heading">Scores e erro residual</h2>
+            <label for="sample">Amostra</label>
+            <select id="sample"><option value="">Selecione uma amostra</option></select>
+            <p id="sample-result" aria-live="polite">Selecione uma amostra para inspecionar o resultado.</p>
+          </section>
+        </div>
+        <noscript>Ative o JavaScript para consultar os resultados da demonstração.</noscript>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
