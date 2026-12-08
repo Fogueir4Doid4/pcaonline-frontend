@@ -1,3 +1,5 @@
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 
@@ -13,6 +15,10 @@ const dist = new URL("dist/", root);
 await mkdir(dist, { recursive: true });
 await writeFile(new URL("contract.mjs", dist),
   `export const demoPath = ${JSON.stringify(route)};\nexport const contractSha256 = "${contractSha256}";\n`);
-for (const file of ["index.html", "style.css", "app.mjs", "client.mjs", "_headers"]) {
-  await copyFile(new URL(`src/${file}`, root), new URL(file, dist));
+const guideFiles = JSON.parse(await readFile(new URL("guide-assets.json", root)));
+const files = ["_headers", "index.html", "app.mjs", "client.mjs", ...guideFiles];
+for (const file of files) {
+  const output = new URL(file, dist);
+  await mkdir(dirname(fileURLToPath(output)), { recursive: true });
+  await copyFile(new URL(`src/${file}`, root), output);
 }

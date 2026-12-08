@@ -1,14 +1,16 @@
-import { getDemo } from "./client.mjs";
+import { DemoError, getDemo } from "./client.mjs";
+import { initializeLanguage } from "./i18n.mjs";
 
 const byId = (id) => document.getElementById(id);
-const tabs = [...document.querySelectorAll(".tabs a")];
+const tabs = [...document.querySelectorAll(".tabs a[href^='#']")];
 const sections = tabs.map((tab) => byId(tab.hash.slice(1)));
 const select = byId("sample");
 const status = byId("status");
 const reload = byId("reload");
-const pct = new Intl.NumberFormat("pt-BR", { style: "percent", maximumFractionDigits: 2 });
-const number = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 4 });
-let samples = [];
+let pct, number, t;
+let report;
+let failure;
+let loading = true;
 
 function showStage(moveFocus = false) {
   const current = sections.find((section) => "#" + section.id === location.hash) ?? byId("explorar");
@@ -33,38 +35,53 @@ function renderVariance(values) {
     const plot = document.createElement("dd");
     const meter = document.createElement("meter");
     label.textContent = `PC${index + 1} · ${pct.format(value)}`;
-    meter.setAttribute("aria-label", `PC${index + 1} · variância explicada`);
+    meter.setAttribute("aria-label", t("meter", { pc: `PC${index + 1}` }));
     meter.value = value;
-    plot.append(meter, document.createTextNode(`Acumulada ${pct.format(accumulated)}`));
+    plot.append(meter, document.createTextNode(t("accumulated", { percent: pct.format(accumulated) })));
     row.append(label, plot);
     return row;
   }));
 }
 
 function showSample() {
-  const sample = samples.find(({ id }) => id === select.value);
+  const sample = report?.samples.find(({ id }) => id === select.value);
   byId("sample-result").textContent = sample
     ? `PC1 ${number.format(sample.scores[0])} · PC2 ${number.format(sample.scores[1])} · Q ${number.format(sample.q)}`
-    : "Selecione uma amostra para inspecionar o resultado.";
+    : t("samplePrompt");
+}
+
+function renderResult() {
+  if (loading) {
+    status.textContent = t("loading");
+  } else if (failure) {
+    const detail = failure instanceof DemoError ? t(failure.code, { status: failure.status }) : "";
+    status.textContent = [t("loadError"), detail].filter(Boolean).join(" ");
+  } else {
+    renderVariance(report.variance);
+    showSample();
+    status.textContent = t("report", {
+      rows: number.format(report.dataset.rows),
+      columns: number.format(report.dataset.columns),
+    });
+  }
+  byId("results").hidden = loading || Boolean(failure);
 }
 
 async function load() {
-  status.textContent = "Consultando a API…";
+  loading = true;
   reload.disabled = true;
-  byId("results").hidden = true;
+  renderResult();
   try {
-    const report = await getDemo();
-    renderVariance(report.variance);
-    samples = report.samples;
-    select.replaceChildren(new Option("Selecione uma amostra", ""),
-      ...samples.map(({ id }) => new Option(id, id)));
-    showSample();
-    status.textContent = `Resultado recebido · ${report.dataset.rows} amostras × ${report.dataset.columns} variáveis`;
-    byId("results").hidden = false;
+    report = await getDemo();
+    select.replaceChildren(new Option(t("samplePlaceholder"), ""),
+      ...report.samples.map(({ id }) => new Option(id, id)));
+    failure = undefined;
   } catch (error) {
-    status.textContent = `Falha ao carregar o resultado. ${error.message}`;
+    failure = error;
   } finally {
+    loading = false;
     reload.disabled = false;
+    renderResult();
   }
 }
 
@@ -72,4 +89,12 @@ select.addEventListener("change", showSample);
 reload.addEventListener("click", load);
 window.addEventListener("hashchange", () => showStage(true));
 showStage();
+initializeLanguage((locale, translate) => {
+  t = translate;
+  document.title = t("title");
+  pct = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 2 });
+  number = new Intl.NumberFormat(locale, { maximumFractionDigits: 4 });
+  select.options[0].textContent = t("samplePlaceholder");
+  renderResult();
+});
 load();

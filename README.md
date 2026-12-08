@@ -1,6 +1,6 @@
 # pcaOnline frontend
 
-Interface da prova sintética em português, seguindo a Bancada guiada. A navegação Importar → Preparar → Explorar apresenta o conjunto fixo e consulta a API na mesma origem. A Bancada exibe variância explicada e permite escolher uma amostra para inspecionar os scores e o erro residual Q.
+Interface da prova sintética em português, inglês e espanhol, seguindo a Bancada guiada. A navegação Importar → Preparar → Explorar apresenta o conjunto fixo e consulta a API na mesma origem. A Bancada exibe variância explicada e permite escolher uma amostra para inspecionar os scores e o erro residual Q.
 
 ## Instalar, testar e gerar
 
@@ -13,7 +13,15 @@ npm test
 npm run build
 ```
 
-O build é independente e grava os seis arquivos estáticos em `dist/`. A demonstração completa roda com o kit do backend no mesmo endereço HTTP, com `npm run dev` no checkout do backend após empacotar. Veja o [guia de agentes](AGENTS.md) e a [CI](.github/workflows/ci.yml).
+O build é independente e grava a bancada, o guia e seus módulos estáticos em `dist/`. Para abrir a demonstração completa, execute `npm run dev` no checkout irmão do backend. A prévia gera o kit a partir dos arquivos atuais com o mesmo empacotador usado na promoção. Veja o [guia de agentes](AGENTS.md) e a [CI](.github/workflows/ci.yml).
+
+## Idiomas e guia de PCA
+
+O menu do cabeçalho segue o idioma do navegador na primeira visita. A escolha manual fica salva neste navegador e vale para a bancada e o guia. A troca formata a apresentação de números e percentuais e preserva os identificadores e o resultado recebido da API.
+
+O **Guia de PCA** abre em outra aba na rota `/guia`. Ele reúne dez capítulos, a projeção interativa de duas bandas e exemplos de 20 métodos de pré-processamento com curvas sintéticas exportadas do laboratório PCA. Links como `/guia#savgol` apontam para o mesmo assunto nos três idiomas.
+
+Ao mudar um texto, atualize [messages.mjs](src/messages.mjs) e os catálogos do [guia](src/guide/) conforme o conteúdo afetado. O laboratório local usa a mesma relação de arquivos que o build web, em [guide-assets.json](guide-assets.json). Mantenha as chaves, os parâmetros e os links internos iguais entre idiomas. Novos arquivos de build também entram na lista de assets de release do backend.
 
 ## Contrato
 
@@ -25,7 +33,8 @@ Ao mudar o contrato, revisar o OpenAPI no backend, sincronizar este snapshot e a
 
 | Caminho | Responsabilidade |
 |---|---|
-| [src](src/) | Marcação estática, navegação, visualização e cliente HTTP |
+| [src](src/) | Marcação estática, navegação, idiomas, visualização e cliente HTTP |
+| [src/guide](src/guide/) | Capítulos, métodos e exemplos sintéticos do guia |
 | [contracts](contracts/) | Snapshot de consumo |
 | [scripts](scripts/) | Build e validações |
 | [.github/workflows](.github/workflows/) | CI de PR e main |

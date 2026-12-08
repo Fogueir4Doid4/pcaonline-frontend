@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guia de PCA · pcaOnline</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/guide.css">
+  <script src="/guide.mjs" type="module"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo" data-i18n="skip">Ir para o conteúdo</a>
+  <header class="masthead">
+    <strong>pcaOnline</strong>
+    <span data-i18n="guide">Guia de PCA</span>
+    <div class="masthead-actions">
+      <a href="/" data-i18n="guideBack">Abrir bancada</a>
+      <label class="locale-picker"><span data-i18n="language">Idioma</span>
+        <select id="locale" translate="no" disabled>
+          <option value="pt-BR" lang="pt-BR">Português</option>
+          <option value="en" lang="en">English</option>
+          <option value="es" lang="es">Español</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <div class="guide-layout">
+    <aside class="guide-sidebar">
+      <h2 data-i18n="guideIndex">Conteúdo do guia</h2>
+      <nav id="guide-index" data-i18n-label="guideTopics" aria-label="Capítulos e métodos"></nav>
+    </aside>
+    <main id="conteudo" tabindex="-1">
+      <label class="guide-topic" hidden><span data-i18n="guideChoose">Escolher assunto</span>
+        <select id="guide-topic"></select>
+      </label>
+      <p class="guide-scope" data-i18n="guideScope">Os procedimentos de importação, ajuste e aplicação descritos neste guia estão disponíveis no laboratório PCA local. A demonstração online apresenta um resultado sintético fixo.</p>
+      <article id="guide-article" class="guide-article"></article>
+      <noscript>Ative o JavaScript para navegar pelo guia.</noscript>
+    </main>
+  </div>
+  <template id="projection-template">
+    <figure class="guide-projection">
+      <figcaption></figcaption>
+      <div>
+        <p></p>
+        <label for="caso"></label>
+        <select id="caso"><option value="perfil"></option><option value="desvio"></option></select>
+        <p class="guide-projection-reading" aria-live="polite"></p>
+      </div>
+      <canvas class="guide-chart" role="img"></canvas>
+    </figure>
+  </template>
+  <template id="method-template">
+    <p class="abertura" data-method="principle"></p>
+    <h2 data-method="application"></h2>
+    <p data-method="reading"></p>
+    <div class="guide-curves">
+      <figure><figcaption data-label="before"></figcaption><canvas class="guide-chart" role="img"></canvas></figure>
+      <figure><figcaption data-label="after"></figcaption><canvas class="guide-chart" role="img"></canvas></figure>
+    </div>
+    <p class="guide-legend" data-label="lineLegend"></p>
+    <p data-note="curves"></p>
+    <section class="guide-parameters" hidden><h2 data-label="parameters"></h2><dl></dl></section>
+    <div class="nota"><strong data-label="caution"></strong><p data-method="caution"></p></div>
+    <h2 data-note="sequenceTitle"></h2><p data-note="sequence"></p>
+  </template>
+</body>
+</html>

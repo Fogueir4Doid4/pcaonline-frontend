@@ -52,3 +52,12 @@ meter { width: 100%; accent-color: var(--accent); }
   aside dd { margin: 0; }
   .results section + section { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
 }
+
+.masthead-actions { margin-inline-start: auto; display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.25rem; }
+.masthead-actions a { color: inherit; text-underline-offset: .22em; font-weight: 600; }
+.masthead :focus-visible { outline-color: #b6ece7; }
+.locale-picker { display: flex; align-items: center; gap: .55rem; font-size: .875rem; }
+.locale-picker select { background: #fff; color: #17313d; min-height: 2.5rem; max-width: 100%; }
+@media (max-width: 560px) {
+  .masthead-actions { margin-inline-start: 0; flex-basis: 100%; justify-content: space-between; column-gap: .65rem; }
+}

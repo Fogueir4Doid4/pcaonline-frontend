@@ -1,5 +1,5 @@
 [
-  ".node-version", "package.json", "package-lock.json", "src/index.html",
+  ".node-version", "package.json", "package-lock.json", "guide-assets.json", "src/index.html",
   "src/style.css", "src/app.mjs", "src/client.mjs", "src/_headers",
   "contracts/demo-v1.openapi.json", "scripts/build.mjs", "scripts/test.mjs",
   ".github/workflows/ci.yml", ".github/pull_request_template.md"
